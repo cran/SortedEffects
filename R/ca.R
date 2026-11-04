@@ -142,7 +142,7 @@
 #' cl = "diff", t = t, b = 50, bc = TRUE)
 #' @importFrom boot boot
 #' @importFrom Hmisc wtd.quantile wtd.mean
-#' @importFrom stats quantile rexp qnorm pnorm model.frame model.matrix
+#' @importFrom stats quantile rexp qnorm pnorm
 #' @importFrom parallel detectCores
 #' @importFrom pbapply setpb startpb closepb
 #' @export
@@ -558,7 +558,7 @@ ca <- function(fm, data, method = c("ols", "logit", "probit", "QR"),
   if (boot_type == "nonpar") {
     # print a message showing how many cores are used
     data$.w <- samp_weight
-    cat(paste("Using", ncores, "CPUs now.\n"))
+    message(paste("Using", ncores, "CPUs now.\n"))
     # set up a progress bar
     pb <- startpb(min = 0, max = b)
     result_boot <- boot(data = data, statistic = stat_boot_CA_weight,
@@ -568,7 +568,7 @@ ca <- function(fm, data, method = c("ols", "logit", "probit", "QR"),
     data$.w <- NULL
   } else if (boot_type == "weighted") {
     data$.w <- samp_weight
-    cat(paste("Using", ncores, "CPUs now.\n"))
+    message(paste("Using", ncores, "CPUs now.\n"))
     pb <- startpb(min = 0, max = b)
     result_boot <- boot(data = data, statistic = stat_boot_CA_weight,
                         sim = "parametric", ran.gen = data_rg, mle = 0,
@@ -798,7 +798,7 @@ ca <- function(fm, data, method = c("ols", "logit", "probit", "QR"),
   }
 }
 
-# ------ Five Auxiliary Functions
+# ------ Three Auxiliary Functions
 # 1. Function to obtain empirical p-values
 epvals <- function(z, zs){
   return(mean(zs > z))
@@ -814,96 +814,19 @@ tempf <- function(.data, fun, ...) {
   do.call(what = fun, args = as.list(.data), ...)
 }
 list_cbind <- function(.data) tempf(.data, "cbind")
-# 4. A function to generate dummy variables
-# a hard copy of the dummy function in dummies package, which is about to be archived
-dummy <- function( x, data=NULL, sep="", drop=TRUE, fun=as.integer, verbose = FALSE ) {
-  # HANDLE IF DATA IS MISSING.
-  if( is.null(data) ) {
-    name <- as.character( sys.call(1) )[2]
-    name <- sub( "^(.*\\$)", "", name )    # REMOVE prefix e.f
-    name <- sub( "\\[.*\\]$", "", name )   # REMOVE suffix
-  } else {
-    if( length(x) > 1 ) stop( "More than one variable provided to produce dummy variable." )
-    name <- x
-    x <- data[ , name]
-  }
-  # CHANGE TO FACTOR: KEEP LEVELS?
-  if( drop == FALSE && class(x) == "factor" ) {
-    x <- factor( x, levels=levels(x), exclude=NULL )
-  } else {
-    x<-factor( x, exclude=NULL )
-  }
-  # TRAP FOR ONE LEVEL :
-  #   model.matrix does not work on factor w/ one level.  Here we trap for the spacial case.
-  if( length(levels(x))<2 ) {
-
-    if( verbose ) warning( name, " has only 1 level. Producing dummy variable anyway." )
-
-    return(
-      matrix(
-        rep(1,length(x)),
-        ncol=1,
-        dimnames=list( rownames(x), c( paste( name, sep, x[[1]], sep="" ) ) )
-      )
-    )
-  }
-  # GET THE MODEL MATRIX
-  mm <- model.matrix( ~ x - 1, model.frame( ~ x - 1 ),  contrasts=FALSE )  # vec
-  colnames.mm <- colnames(mm)
-
-  if( verbose ) cat( " ", name, ":", ncol(mm), "dummy varibles created\n" )
-
-  mm <- matrix( fun(mm), nrow=nrow(mm), ncol=ncol(mm), dimnames=list(NULL, colnames.mm) )
-
-
-  # Replace the column names 'x'... with the true variable name and a seperator
-  colnames(mm) <- sub( "^x", paste( name, sep, sep="" ), colnames(mm) )
-  if(! is.null(row.names(data)) ) rownames(mm) <- rownames(data)
-  return(mm)
-}
-# 5. a function to generate matrix of dummies
-# also a hard copy of the dummies package, which is about to be archived
-dummy.data.frame <- function( data, names=NULL, omit.constants = TRUE, dummy.classes=getOption("dummy.classes"), all=TRUE, ... ) {
-
-  # Initialize the data.frame
-  df<-data.frame( row.names=row.names(data) )
-  new.attr <- list()  # Track location of dummy variables
-
-  for( nm in names(data) ) {
-
-    # cat( nm )
-    old.attr <- attr(df,'dummies')
-
-    if(
-      nm %in% names ||
-      ( is.null(names) && ( dummy.classes == "ALL" || class(data[,nm]) %in% dummy.classes ) )
-    ) {
-
-      dummies <- dummy( nm, data, ... )
-
-      # OMIT CONSTANT COLUMNS:
-      #  Variables that are constant will return a matrix with one column
-      if( ncol(dummies) == 1  & omit.constants ) {
-        dummies <- matrix( nrow=nrow(data), ncol=0 )
-      }
-
-      if( ncol(dummies)>0 ) new.attr[[nm]] <- (ncol(df)+1):( ncol(df)+ncol(dummies) )
-
-    } else {
-      if( ! all ) next()
-      dummies <- data[,nm, drop=FALSE ]
-    }
-
-    df <- cbind(df, dummies)
-
-  }
-  attr( df, 'dummies' ) <- new.attr
-  return(df)
-}
 
 # ----- Summary (Moments of specified variables in interest for least/most
 # affected groups) ------
 #' Return the output of \code{\link{ca}} function.
+#' 
+#' @return A numeric matrix summarizing the classification analysis,
+#'   with rows corresponding to the characteristics analyzed.
+#'   When \code{object$type = "both"}, the columns contain estimates
+#'   for the most and least affected groups and the respective
+#'   standard errors.
+#'   Otherwise, the columns contain estimates, standard errors, and
+#'   joint p-values (JP-vals). When \code{object$type = "diff"}, an
+#'   additional column contains categorical or pointwise p-values.
 #'
 #' @param object   Output of \code{\link{ca}} command with
 #'                 \code{interest = "moments"}.
@@ -971,6 +894,12 @@ summary.ca <- function(object, ...) {
 #' interest from \code{\link{ca}} command.
 #'
 #'
+#' @return Draws the estimated distributions and joint uniform confidence
+#'   bands for the most and least affected groups.
+#'   Invisibly returns a list with components \code{rect} and \code{text}
+#'   describing the legend's position and dimensions.
+#'
+#'
 #' @param x           Output of \code{\link{ca}} command with
 #'                    \code{interest = "dist"}.
 #' @param var         Name of variable for plotting
@@ -1007,8 +936,9 @@ plot.ca <- function(x, var, main = NULL, sub = NULL, xlab = NULL,
   xvar <- unlist(x$sortvar[var])
   yvars <- unlist(x$infresults[var])
   q <- length(xvar)
-  plot(xvar, yvars[(3*q + 1):(4*q)], type = "n", xlim = range(xvar),
-       ylim = c(0, 1), log = "", main, sub, xlab, ylab, col = 4, lwd = 2)
+  plot(x = xvar, y = yvars[(3*q + 1):(4*q)], type = "n", xlim = range(xvar),
+       ylim = c(0, 1), log = "", main = main, sub = sub,
+       xlab = xlab, ylab = ylab, col = 4, lwd = 2)
   # CB of least affected
   polygon(c(xvar, rev(xvar)),
           c(yvars[(q + 1):(2*q)], rev(yvars[(2*q + 1):(3*q)])), density = 60,
