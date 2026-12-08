@@ -2,7 +2,11 @@ NEWS
 ====
 
 Shuowen Chen, Sebastián Gómez-Roca
-10/06/2026
+12/04/2026
+
+# SortedEffects 2.1.
+
+Maintenance transferred to Ivan Fernandez-Val.
 
 # SortedEffects 2.0.
 

@@ -1,7 +1,7 @@
-076441d1b84073e2dca89f294eba74aa *DESCRIPTION
+bc5cc8322644d05d9b4958ce65b3524f *DESCRIPTION
 f09b331e140a859e2affe60dae2d5162 *LICENSE
 a560f2abebbcb125dd8505af05a1f45d *NAMESPACE
-f02ac6db1875ea9359583980e9a6c235 *NEWS.md
+ac976dbad6e2e7dc262899c616672792 *NEWS.md
 09f2366cf4ba5f4672359b4aba07a434 *R/ca.R
 47b6ff2bafb7440fb8955b728e08557b *R/data.R
 deefbc69ec2dc8a85bc8bc5ecb651950 *R/dummy.R
@@ -9,12 +9,13 @@ d879f6cbdd2b78aad6dd63448b6bc03d *R/dummy_data_frame.R
 813f043029f84bc7ecc6d31c8a79540e *R/peestimate.R
 b788bd38b9fcc6f693bd1d08888f312c *R/spe.R
 ed0a83679f9de452652e781e10cbc0be *R/subpop.R
+202d99bda572e90ea38784ba0a45d20e *README.md
 f7aba568b42533cb5718f39e5b6d22e8 *build/vignette.rds
 f1fb62bc83350bf550749e6c8e2d6366 *data/mortgage.rda
 111f84abe21979a9f82c6a6faf707ba0 *data/wage2015.rda
 6c6c49b6796f31a33adfce066a68c8fc *inst/doc/SortedEffects.R
 e62156aecf314b8e256c2db058363eaf *inst/doc/SortedEffects.Rmd
-3b7ca27053edeb0dddbc50e733e8085a *inst/doc/SortedEffects.html
+d2a54e591f0757fc0023615f501c912b *inst/doc/SortedEffects.html
 1436ac8843bb37fd063cb7ea87326581 *man/ca.Rd
 d172652553bae33990ebcc17d17e1f78 *man/figures/README-pressure-1.png
 a707d81ecc4c45eb7681d61f17050a2e *man/mortgage.Rd

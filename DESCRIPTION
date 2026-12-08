@@ -2,26 +2,26 @@ Package: SortedEffects
 Type: Package
 Title: Estimation and Inference Methods for Sorted Causal Effects and
         Classification Analysis
-Version: 2.0
+Version: 2.1
 Authors@R: 
     c(
     person("Shuowen", "Chen", role = "aut", email = "swchen@bu.edu"),
     person("Victor", "Chernozhukov", role = "aut", email = "vchern@mit.edu"),
-    person("Ivan", "Fernandez-Val", role = c("aut"), email = "ivanf@bu.edu"),
+    person("Ivan", "Fernandez-Val", role = c("aut", "cre"), email = "ivanf@bu.edu"),
     person("Ye", "Luo", role = "aut", email = "yeluo@ufl.edu"),
-    person("Sebastián", "Gómez-Roca", role = c("ctb", "cre"), email = "sebagr@bu.edu"),
+    person("Sebastián", "Gómez-Roca", role = c("ctb"), email = "sebagr@bu.edu"),
     person("Christopher", "Brown", role = "ctb", email = "chris.brown@decisionpatterns.com"))
 Author: Shuowen Chen [aut],
   Victor Chernozhukov [aut],
-  Ivan Fernandez-Val [aut],
+  Ivan Fernandez-Val [aut, cre],
   Ye Luo [aut],
-  Sebastián Gómez-Roca [ctb, cre],
+  Sebastián Gómez-Roca [ctb],
   Christopher Brown [ctb]
-Maintainer: Sebastián Gómez-Roca <sebagr@bu.edu>
+Maintainer: Ivan Fernandez-Val <ivanf@bu.edu>
 Description: Implements the estimation and inference methods for sorted causal effects and classification analysis as in Chernozhukov, Fernandez-Val and Luo (2018) <doi:10.3982/ECTA14415>.
 License: MIT + file LICENSE
 Depends: R (>= 2.10)
-URL: https://github.com/shuowencs/SortedEffects
+URL: https://github.com/SortedEffects/SortedEffects
 Encoding: UTF-8
 LazyData: true
 Imports: boot, graphics, Hmisc, pbapply, parallel, quantreg, SparseM,
@@ -30,6 +30,6 @@ RoxygenNote: 7.3.3
 Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2026-10-21 21:17:56 UTC; sjgom
+Packaged: 2026-12-07 20:47:33 UTC; sjgom
 Repository: CRAN
-Date/Publication: 2026-11-04 21:10:08 UTC
+Date/Publication: 2026-12-08 07:30:15 UTC
